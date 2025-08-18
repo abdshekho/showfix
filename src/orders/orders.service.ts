@@ -157,6 +157,20 @@ export class OrdersService {
     return { message: 'Order rated successfully' };
   }
 
+  async assignOrderByCustomer(orderId: string, technicianId: string, customerId: string) {
+    const order = await this.orderModel.findOne({
+      _id: orderId,
+      customerId: new Types.ObjectId(customerId),
+      status: OrderStatus.NEW
+    });
+
+    if (!order) {
+      throw new NotFoundException('Order not found or already assigned');
+    }
+
+    return this.assignOrder(orderId, technicianId);
+  }
+
   async getOrders(userId: string, userType: string) {
     const filter = userType === UserType.CUSTOMER 
       ? { customerId: new Types.ObjectId(userId) }

@@ -1,0 +1,809 @@
+{
+	"info": {
+		"_postman_id": "480adf6b-1cc7-4839-969a-14e355ca4664",
+		"name": "ShowFix API",
+		"description": "Complete API collection for ShowFix three-application system",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "25845278"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Send OTP",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"phone\": \"+963923456789\"\n}"
+						},
+						"url": "{{baseUrl}}/auth/send-otp"
+					},
+					"response": []
+				},
+				{
+					"name": "Verify OTP",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const response = pm.response.json();",
+									"    if (response.token && response.user) {",
+									"        const userType = response.user.userType;",
+									"        if (userType === 'customer') {",
+									"            pm.collectionVariables.set('customerToken', response.token);",
+									"        } else if (userType === 'technician') {",
+									"            pm.collectionVariables.set('technicianToken', response.token);",
+									"        } else if (userType === 'company') {",
+									"            pm.collectionVariables.set('companyToken', response.token);",
+									"        } else if (userType === 'gas_station') {",
+									"            pm.collectionVariables.set('gasStationToken', response.token);",
+									"        }",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"phone\": \"+963911111111\",\n  \"otp\": \"885999\"\n}"
+						},
+						"url": "{{baseUrl}}/auth/verify-otp"
+					},
+					"response": []
+				},
+				{
+					"name": "Register Customer",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"phone\": \"+1234567890\",\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"residenceArea\": \"Downtown\",\n  \"currentLocationArea\": \"City Center\",\n  \"location\": [-74.006, 40.7128]\n}"
+						},
+						"url": "{{baseUrl}}/auth/register/customer"
+					},
+					"response": []
+				},
+				{
+					"name": "Register Technician",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"phone\": \"+1234567891\",\n  \"firstName\": \"Mike\",\n  \"lastName\": \"Smith\",\n  \"idCopy\": \"id_document_url\",\n  \"referralSource\": \"Google\",\n  \"services\": [\"plumbing\", \"electrical\"],\n  \"residenceArea\": \"Uptown\",\n  \"serviceAreas\": [\"Downtown\", \"Midtown\"]\n}"
+						},
+						"url": "{{baseUrl}}/auth/register/technician"
+					},
+					"response": []
+				},
+				{
+					"name": "Register Company",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"phone\": \"+963123456789\",\n  \"companyName\": \"شركة الصيانة السريعة\",\n  \"tradeName\": \"السريعة للصيانة\",\n  \"services\": [\"سباكة\", \"كهرباء\"],\n  \"serviceAreas\": [\"دمشق\", \"حلب\"]\n}"
+						},
+						"url": "{{baseUrl}}/auth/register/company"
+					},
+					"response": []
+				},
+				{
+					"name": "Company Login (OTP)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const response = pm.response.json();",
+									"    if (response.token) {",
+									"        pm.collectionVariables.set('companyToken', response.token);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"phone\": \"+963923456789\",\n  \"otp\": \"116331\"\n}"
+						},
+						"url": "{{baseUrl}}/auth/verify-otp"
+					},
+					"response": []
+				},
+				{
+					"name": "Admin Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200 || pm.response.code === 201) {",
+									"    const response = pm.response.json();",
+									"    if (response.token) {",
+									"        pm.collectionVariables.set('adminToken', response.token);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"admin@showfix.com\",\n  \"password\": \"admin123\"\n}"
+						},
+						"url": "{{baseUrl}}/auth/admin/login"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Orders",
+			"item": [
+				{
+					"name": "Create Order",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {\r",
+									"    const response = pm.response.json();\r",
+									"    if (response._id && response.customerId) {\r",
+									"            pm.collectionVariables.set('currentOrderId', response._id);\r",
+									"    }\r",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{customerToken}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"service\": \"plumbing\",\n  \"description\": \"Leaky faucet needs repair\",\n  \"image\": \"problem_image_url\",\n  \"location\": [-74.006, 40.7128],\n  \"address\": \"123 Main St\",\n  \"isAutoAssigned\": false\n}"
+						},
+						"url": "{{baseUrl}}/orders"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Orders",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{customerToken}}"
+							}
+						],
+						"url": "{{baseUrl}}/orders"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Order Status (tech)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{technicianToken}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"assigned\"\n}"
+						},
+						"url": "{{baseUrl}}/orders/{{currentOrderId}}/status"
+					},
+					"response": []
+				},
+				{
+					"name": "Assign Technician (Customer)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{customerToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/orders/:orderId/assign-technician/:technicianId",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"orders",
+								":orderId",
+								"assign-technician",
+								":technicianId"
+							],
+							"variable": [
+								{
+									"key": "orderId",
+									"value": "ORDER_ID_HERE"
+								},
+								{
+									"key": "technicianId",
+									"value": "TECHNICIAN_ID_HERE"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Rate Order",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{customerToken}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"rating\": 5\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/orders/:orderId/rate",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"orders",
+								":orderId",
+								"rate"
+							],
+							"variable": [
+								{
+									"key": "orderId",
+									"value": "ORDER_ID_HERE"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Users",
+			"item": [
+				{
+					"name": "Get Profile",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{customerToken}}"
+							}
+						],
+						"url": "{{baseUrl}}/users/profile"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Location",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{customerToken}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"location\": [-74.006, 40.7128]\n}"
+						},
+						"url": "{{baseUrl}}/users/location"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Nearby Technicians",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{customerToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/users/technicians/nearby?service=plumbing&lat=40.7128&lng=-74.006&radius=5000",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"users",
+								"technicians",
+								"nearby"
+							],
+							"query": [
+								{
+									"key": "service",
+									"value": "plumbing"
+								},
+								{
+									"key": "lat",
+									"value": "40.7128"
+								},
+								{
+									"key": "lng",
+									"value": "-74.006"
+								},
+								{
+									"key": "radius",
+									"value": "5000"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Nearby Gas Stations",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{customerToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/users/gas-stations/nearby?lat=40.7128&lng=-74.006&radius=5000",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"users",
+								"gas-stations",
+								"nearby"
+							],
+							"query": [
+								{
+									"key": "lat",
+									"value": "40.7128"
+								},
+								{
+									"key": "lng",
+									"value": "-74.006"
+								},
+								{
+									"key": "radius",
+									"value": "5000"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Leaderboard",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{customerToken}}"
+							}
+						],
+						"url": "{{baseUrl}}/users/leaderboard"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Companies",
+			"item": [
+				{
+					"name": "Create Technician",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{companyToken}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"أحمد محمد\",\n  \"phone\": \"+963987654321\"\n}"
+						},
+						"url": "{{baseUrl}}/companies/technicians"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Company Technicians",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{companyToken}}"
+							}
+						],
+						"url": "{{baseUrl}}/companies/technicians"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Available Technicians",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{companyToken}}"
+							}
+						],
+						"url": "{{baseUrl}}/companies/technicians/available"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Technician Status",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{companyToken}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"busy\",\n  \"currentOrderId\": \"ORDER_ID_HERE\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/companies/technicians/:technicianId/status",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"companies",
+								"technicians",
+								":technicianId",
+								"status"
+							],
+							"variable": [
+								{
+									"key": "technicianId",
+									"value": "TECHNICIAN_ID_HERE"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Assign Order to Technician",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{companyToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/companies/technicians/:technicianId/assign-order/:orderId",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"companies",
+								"technicians",
+								":technicianId",
+								"assign-order",
+								":orderId"
+							],
+							"variable": [
+								{
+									"key": "technicianId",
+									"value": "TECHNICIAN_ID_HERE"
+								},
+								{
+									"key": "orderId",
+									"value": "ORDER_ID_HERE"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Technician",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{companyToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/companies/technicians/:technicianId",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"companies",
+								"technicians",
+								":technicianId"
+							],
+							"variable": [
+								{
+									"key": "technicianId",
+									"value": "TECHNICIAN_ID_HERE"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Transactions",
+			"item": [
+				{
+					"name": "Recharge Balance by Phone",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{gasStationToken}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"phone\": \"+1234567891\",\n  \"amount\": 50000\n}"
+						},
+						"url": "{{baseUrl}}/transactions/recharge-by-phone"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Transaction History",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{technicianToken}}"
+							}
+						],
+						"url": "{{baseUrl}}/transactions/history"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Admin",
+			"item": [
+				{
+					"name": "Get Dashboard Stats",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{adminToken}}"
+							}
+						],
+						"url": "{{baseUrl}}/admin/dashboard/stats"
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Orders",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{adminToken}}"
+							}
+						],
+						"url": "{{baseUrl}}/admin/orders"
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Users",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{adminToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/admin/users?type=technician",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"admin",
+								"users"
+							],
+							"query": [
+								{
+									"key": "type",
+									"value": "technician"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Verify Technician",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{adminToken}}"
+							}
+						],
+						"url": "{{baseUrl}}/admin/technicians/68a09185929e64d0294ba5ed/verify"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Transaction Reports",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{adminToken}}"
+							}
+						],
+						"url": "{{baseUrl}}/admin/reports/transactions"
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:3000"
+		},
+		{
+			"key": "customerToken",
+			"value": ""
+		},
+		{
+			"key": "technicianToken",
+			"value": ""
+		},
+		{
+			"key": "adminToken",
+			"value": ""
+		},
+		{
+			"key": "gasStationToken",
+			"value": ""
+		},
+		{
+			"key": "companyToken",
+			"value": ""
+		},
+		{
+			"key": "currentOrderId",
+			"value": ""
+		}
+	]
+}

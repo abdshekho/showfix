@@ -1,6 +1,6 @@
 import { Controller, Post, Body } from '@nestjs/common';
 import { AuthService } from './auth.service';
-import { LoginDto, VerifyOtpDto, RegisterCustomerDto, RegisterTechnicianDto, AdminLoginDto } from '../dto/auth.dto';
+import { LoginDto, VerifyOtpDto, RegisterCustomerDto, RegisterTechnicianDto, RegisterCompanyDto, AdminLoginDto } from '../dto/auth.dto';
 
 @Controller('auth')
 export class AuthController {
@@ -24,6 +24,11 @@ export class AuthController {
   @Post('register/technician')
   registerTechnician(@Body() registerDto: RegisterTechnicianDto) {
     return this.authService.registerTechnician(registerDto);
+  }
+
+  @Post('register/company')
+  registerCompany(@Body() registerDto: RegisterCompanyDto) {
+    return this.authService.registerCompany(registerDto);
   }
 
   @Post('admin/login')

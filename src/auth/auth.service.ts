@@ -4,7 +4,7 @@ import { Model } from 'mongoose';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcryptjs';
 import { User, UserDocument, UserType } from '../schemas/user.schema';
-import { LoginDto, VerifyOtpDto, RegisterCustomerDto, RegisterTechnicianDto, AdminLoginDto } from '../dto/auth.dto';
+import { LoginDto, VerifyOtpDto, RegisterCustomerDto, RegisterTechnicianDto, AdminLoginDto, RegisterCompanyDto } from '../dto/auth.dto';
 
 @Injectable()
 export class AuthService {
@@ -65,6 +65,16 @@ export class AuthService {
       ...registerDto,
       userType: UserType.TECHNICIAN,
       qrCode: `tech_${Date.now()}`,
+    });
+
+    return { user };
+  }
+
+  async registerCompany(registerDto: RegisterCompanyDto) {
+    const user = await this.userModel.create({
+      ...registerDto,
+      userType: UserType.COMPANY,
+      qrCode: `company_${Date.now()}`,
     });
 
     return { user };

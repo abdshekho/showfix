@@ -4,6 +4,7 @@ import { Model } from 'mongoose';
 import { User, UserDocument, UserType } from '../schemas/user.schema';
 import { Order, OrderDocument, OrderStatus } from '../schemas/order.schema';
 import { Transaction, TransactionDocument } from '../schemas/transaction.schema';
+import { CreateGasStationDto } from '../dto/admin.dto';
 
 @Injectable()
 export class AdminService {
@@ -71,6 +72,23 @@ export class AdminService {
       totalRevenue: Math.abs(totalRevenue[0]?.total || 0),
       gasStationActivity,
     };
+  }
+
+  async createGasStation(createDto: CreateGasStationDto) {
+    const user = await this.userModel.create({
+      phone: createDto.phone,
+      companyName: createDto.stationName,
+      firstName: createDto.ownerName,
+      residenceArea: createDto.address,
+      location: createDto.location,
+      userType: UserType.GAS_STATION,
+      balance: createDto.initialBalance || 100000,
+      qrCode: `gas_${Date.now()}`,
+      isActive: true,
+      isVerified: true,
+    });
+
+    return { user };
   }
 
   async getOrdersByStatus() {

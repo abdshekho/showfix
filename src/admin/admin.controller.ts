@@ -1,7 +1,8 @@
-import { Controller, Get, Put, Param, UseGuards, Query } from '@nestjs/common';
+import { Controller, Get, Put, Post, Body, Param, UseGuards, Query } from '@nestjs/common';
 import { AdminService } from './admin.service';
 import { JwtAuthGuard } from '../guards/jwt-auth.guard';
 import { UserType } from '../schemas/user.schema';
+import { CreateGasStationDto } from '../dto/admin.dto';
 
 @Controller('admin')
 @UseGuards(JwtAuthGuard)
@@ -41,6 +42,11 @@ export class AdminController {
   @Get('reports/transactions')
   getTransactionReports() {
     return this.adminService.getTransactionReports();
+  }
+
+  @Post('gas-stations')
+  createGasStation(@Body() createDto: CreateGasStationDto) {
+    return this.adminService.createGasStation(createDto);
   }
 
   @Get('reports/orders-by-status')

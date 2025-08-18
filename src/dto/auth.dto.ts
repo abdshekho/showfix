@@ -65,6 +65,42 @@ export class RegisterTechnicianDto {
   serviceAreas: string[];
 }
 
+export class RegisterCompanyDto {
+  @IsPhoneNumber("SY")
+  phone: string;
+
+  @IsString()
+  companyName: string;
+
+  @IsString()
+  tradeName: string;
+
+  @IsArray()
+  @IsString({ each: true })
+  services: string[];
+
+  @IsArray()
+  @IsString({ each: true })
+  serviceAreas: string[];
+}
+
+export class CreateCompanyTechnicianDto {
+  @IsString()
+  name: string;
+
+  @IsPhoneNumber("SY")
+  phone: string;
+}
+
+export class UpdateTechnicianStatusDto {
+  @IsString()
+  status: 'available' | 'busy';
+
+  @IsOptional()
+  @IsString()
+  currentOrderId?: string;
+}
+
 export class AdminLoginDto {
   @IsString()
   email: string;

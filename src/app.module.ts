@@ -8,6 +8,7 @@ import { OrdersModule } from './orders/orders.module';
 import { TransactionsModule } from './transactions/transactions.module';
 import { UsersModule } from './users/users.module';
 import { AdminModule } from './admin/admin.module';
+import { CompaniesModule } from './companies/companies.module';
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
@@ -17,6 +18,7 @@ import { AdminModule } from './admin/admin.module';
     TransactionsModule,
     UsersModule,
     AdminModule,
+    CompaniesModule,
   ],
   controllers: [AppController],
   providers: [AppService],

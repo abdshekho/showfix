@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unsafe-call */
 import { IsString, IsOptional, IsArray, IsNumber, IsBoolean, IsEnum, Min, Max } from 'class-validator';
 import { OrderStatus } from '../schemas/order.schema';
 

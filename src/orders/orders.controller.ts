@@ -23,6 +23,15 @@ export class OrdersController {
     return this.ordersService.updateOrderStatus(orderId, req.user.userId, updateDto);
   }
 
+  @Put(':id/assign-technician/:technicianId')
+  assignTechnicianByCustomer(
+    @Param('id') orderId: string,
+    @Param('technicianId') technicianId: string,
+    @Request() req
+  ) {
+    return this.ordersService.assignOrderByCustomer(orderId, technicianId, req.user.userId);
+  }
+
   @Put(':id/rate')
   rateOrder(@Param('id') orderId: string, @Request() req, @Body() rateDto: RateOrderDto) {
     return this.ordersService.rateOrder(orderId, req.user.userId, rateDto);
